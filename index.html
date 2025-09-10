@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="bg-stone-100">
+    <div class="container mx-auto p-20 grid justify-center items-center">
+      <div
+        id="formsection"
+        class="bg-white rounded-lg shadow-lg w-xs sm:lg p-5 border border-white"
+      >
+        <h1 class="text-center text-4xl mt-4 text-purple-800 font-semibold">
+          Loan Calculator
+        </h1>
+        <form class="grid gap-2">
+          <select
+            id="vendor"
+            class="border border-stone-200 bg-stone-200 text-gray-700 h-12 pl-2 rounded-lg mt-8"
+          >
+            <option value="selectvendor">Select Vendor</option>
+            <option value="nishatmotor">Hyundai Nishat Motors</option>
+            <option value="mastermotor">Master Motors</option>
+            <option value="luckymotor">Kia Lucky Motors Pakistan</option>
+          </select>
+          <select
+            id="cars"
+            class="border border-stone-200 bg-stone-200 text-gray-700 h-12 pl-2 rounded-lg mt-2 hidden"
+          >
+            <option value="selectcar">Select Car</option>
+          </select>
+          <select
+            id="tenure"
+            class="border border-stone-200 bg-stone-200 text-gray-700 h-12 pl-2 rounded-lg mt-2"
+          >
+            <option value="tenured">Tenure</option>
+            <option value="1">1 Year</option>
+            <option value="2">2 Years</option>
+            <option value="3">3 Years</option>
+          </select>
+          <select
+            id="deposit"
+            class="border border-stone-200 bg-stone-200 text-gray-700 h-12 pl-2 rounded-lg mt-2"
+          >
+            <option value="deposited">Deposit</option>
+            <option class="hidden" value="5">5%</option>
+            <option class="hidden" value="10">10%</option>
+            <option class="hidden" value="15">15%</option>
+            <option class="hidden" value="20">20%</option>
+            <option class="hidden" value="25">25%</option>
+            <option class="hidden" value="30">30%</option>
+            <option class="hidden" value="35">35%</option>
+            <option class="hidden" value="40">40%</option>
+            <option class="hidden" value="45">45%</option>
+            <option class="hidden" value="50">50%</option>
+          </select>
+          <select
+            id="residualvalue"
+            class="border border-stone-200 bg-stone-200 text-gray-700 h-12 pl-2 rounded-lg mt-2 hidden"
+          >
+            <option value="residual">Residual Value(%)</option>
+            <option value="5">5%</option>
+            <option value="10">10%</option>
+            <option value="15">15%</option>
+            <option value="20">20%</option>
+            <option value="25">25%</option>
+            <option value="30">30%</option>
+            <option value="35">35%</option>
+            <option value="40">40%</option>
+            <option value="45">45%</option>
+            <option value="50">50%</option>
+          </select>
+          <input
+            type="submit"
+            value="Calculate"
+            class="bg-purple-800 text-white h-12 rounded-lg mt-2 font-semibold text-xl"
+          />
+        </form>
+      </div>
+
+      <div
+        id="resultsection"
+        class="bg-white rounded-lg shadow-lg w-xs sm:lg p-5 border border-white hidden"
+      >
+        <h1 class="text-center text-4xl mt-4 text-purple-800 font-semibold">
+          Loan Calculator
+        </h1>
+
+        <div>
+          <p class="text-center font-semibold text-gray-800 mt-8 text-sm">
+            VEHICLE DETAILS
+          </p>
+          <p id="carname" class="text-center font-semibold text-lg mt-4 text-gray-600"></p>
+        </div>
+
+        <div class="border-y text-gray-400 py-2">
+          <div class="flex justify-between">
+            <span class="font-semibold text-gray-800 text-sm"
+              >PRICE OF VEHICLE</span
+            >
+            <span id="price" class="text-gray-600"></span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-semibold text-gray-800 pt-2 text-center text-sm">
+            UPFRONT PAYMENT
+          </p>
+          <div class="border-b text-gray-400 mt-4 py-2 flex justify-between">
+            <span class="text-gray-600 font-semibold">Residual Value</span>
+            <span id="residualresult" class="text-gray-600"></span>
+          </div>
+          <div class="border-b text-gray-400 py-2 flex justify-between">
+            <span class="text-gray-600 font-semibold">Security Deposit</span>
+            <span id="securitydeposit" class="text-gray-600"></span>
+          </div>
+          <div class="border-b text-gray-400 py-2 flex justify-between">
+            <span class="text-gray-600 font-semibold">Processing Fees</span>
+            <span class="text-gray-600">Rs. 3100</span>
+          </div>
+          <div class="border-b text-gray-400 py-2 flex justify-between">
+            <span class="text-gray-600 font-semibold">Total Upfront</span>
+            <span id="upfront" class="text-gray-600"></span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-semibold text-gray-800 pt-2 text-center text-sm">
+            MONTHLY PAYMENT
+          </p>
+          <div class="border-b text-gray-400 mt-4 py-2 flex justify-between">
+            <span class="text-gray-600 font-semibold">Number of months</span>
+            <span id="months" class="text-gray-600"></span>
+          </div>
+          <div class="border-b text-gray-400 py-2 flex justify-between">
+            <span class="text-gray-600 font-semibold">Rent per month</span>
+            <span id="rentpermonth" class="text-gray-600">Rs.</span>
+          </div>
+        </div>
+
+        <div class="text-gray-500">
+          <p class="text-center text-sm py-2">
+            Calculation includes rental and takaful
+          </p>
+          <p class="text-center text-sm py-2">Processing Charges plus FED</p>
+        </div>
+
+        <button
+          id="redobtn"
+          class="bg-purple-800 text-white h-12 rounded-lg mt-2 font-semibold text-xl w-full"
+        >
+          Redo
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
